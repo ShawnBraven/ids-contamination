@@ -411,7 +411,7 @@ const OF_N = (() => {
     altText: "Bar chart: the 99th percentile flags about 1% of benign flows for all seven detectors; median plus 3 MAD ranges from 0% to 13%." });
   const rx = 8.6, rw = W - MX - rx;
   sideCard(s, rx, 1.6, rw, 2.15, "Percentile: predictable", "0.2–1.5% false alarms for all 7 detectors, every level, all 4 datasets. Contamination costs recall instead: autoencoder 58% → 6% at 1%.", 15);
-  sideCard(s, rx, 3.9, rw, 2.15, "MAD: not comparable", "0% for HBOS and Isolation Forest (never fires) up to 31% for the autoencoder. Nobody could triage that.", 15);
+  sideCard(s, rx, 3.9, rw, 2.15, "MAD: not comparable", "From almost never firing (HBOS, Isolation Forest on CIC-IDS2017) to 31% false alarms for the autoencoder.", 15);
   callout(s, "Lesson", "The threshold rule matters as much as the model.");
   s.addNotes(notes(11));
 }

@@ -42,7 +42,7 @@ const children = [
   p(t(`Aditya Mehta & Joshua Zacharia  ·  Northern Arizona University, SICCS  ·  ${S.subtitle}`, { size: 20, color: MUTED }), { spacing: { after: 240 } }),
   p(t("How to use this script", { size: 26, bold: true, color: NAVY }), { spacing: { before: 120, after: 80 } }),
   ...[
-    `${S.slides.length} slides, ${total} spoken words: about ${Math.round(total / 125)} minutes at a relaxed pace (125 words a minute), inside the ${S.minutes}-minute limit.`,
+    `${S.slides.length} slides, ${total} spoken words: about ${(total / 140).toFixed(1)} minutes at a normal presenting pace (140 words a minute), ${(total / 125).toFixed(1)} at a relaxed one (125). The limit is ${S.minutes} minutes, so keep a steady pace; if you run long, use the cuts below.`,
     "The same text is in each slide's speaker notes in the PowerPoint file (Presenter View shows it).",
     "Timestamps are cumulative targets. If you are behind at slide 8, shorten slides 12 and 15 to their first and last sentence.",
     "Pause briefly after each slide title; the titles state the finding on their own.",
@@ -61,15 +61,26 @@ S.slides.forEach((s) => {
 });
 
 children.push(
-  p(t("Likely questions and short answers", { size: 28, bold: true, color: NAVY }),
-    { spacing: { before: 480, after: 120 }, keepNext: true,
+  p(t("Questions the professor may ask, with answers", { size: 28, bold: true, color: NAVY }),
+    { spacing: { before: 480, after: 80 }, keepNext: true,
       border: { top: { style: BorderStyle.SINGLE, size: 6, color: "D5DBE2", space: 12 } } }),
+  p(t("Each answer opens with the short version you can say in one breath, then the detail if asked. "
+    + "\"How did you…\" questions include the steps.", { size: 20, color: MUTED, italics: true }), { spacing: { after: 120 } }),
 );
-S.qa.forEach(([q, a], i) => {
+// qa items: [question, answer, topic, steps?]. A topic heading is printed when it changes;
+// steps, if given, are a numbered list under the answer.
+let topic = null;
+S.qa.forEach(([q, a, tp, steps], i) => {
+  if (tp && tp !== topic) {
+    topic = tp;
+    children.push(p(t(tp, { size: 24, bold: true, color: TEAL }), { spacing: { before: 280, after: 60 }, keepNext: true }));
+  }
   children.push(
-    p(t(`Q${i + 1}. ${q}`, { size: 22, bold: true }), { spacing: { before: 160, after: 40 }, keepNext: true }),
-    p(t(a, { size: 22 }), { spacing: { after: 80 } }),
+    p(t(`Q${i + 1}. ${q}`, { size: 22, bold: true }), { spacing: { before: 140, after: 40 }, keepNext: true }),
+    p(t(a, { size: 22 }), { spacing: { after: steps ? 40 : 80 } }),
   );
+  (steps || []).forEach((st, k) => children.push(
+    p(t(`${k + 1}. ${st}`, { size: 21 }), { indent: { left: 360 }, spacing: { after: 30 } })));
 });
 
 const doc = new Document({

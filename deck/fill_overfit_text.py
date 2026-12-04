@@ -69,7 +69,8 @@ n8 = ("Now the overfitting test from the review. Overfitting means a model fits 
       "autoencoder trains, how many neighbours LOF uses, and so on. We pushed each "
       f"one from loose to very tight, on {nds} datasets with {seeds} repeats. On "
       f"clean data it helps a lot: {say(gain_txt)}. But with ten percent hidden attacks, the dark bars, the same settings gain "
-      "nothing, and are mostly slightly worse. A tightly fitted model wins on clean data and buys nothing on realistic data.")
+      "nothing, and are mostly slightly worse. Giving the autoencoder more training data does the same: its clean score rises from 0.63 to 0.76, "
+      "but with ten percent hidden attacks it stays at 0.22 to 0.23. A tightly fitted model wins on clean data and buys nothing on realistic data.")
 n9 = ("Test scores alone cannot prove overfitting, so we also measured it directly. We take the exact attack flows a detector was "
       "trained on, and unseen attacks of the same type from the same time period, and compare their scores. If a detector "
       "memorises, the attacks it saw look more normal than the unseen ones. That gap is what the chart shows. Only "
