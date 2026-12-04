@@ -382,6 +382,16 @@ def tables(df, of, M, mask):
         rows.append(f"{SHORT[d]} & {NAME[r0.m0]} vs {NAME[r0.m10]} & {r0.a:.2f} vs {r0.b:.2f} & {r1.a:.2f} vs {r1.b:.2f}"
                     f" & {fmt(max(r0.holm, r1.holm))} \\\\")
     write("ranking.tex", "\n".join(rows))
+    # Training-set size: PR-AUC at 0% and 10%, mean over datasets of per-dataset
+    # means over seeds (3 seeds; 200k reproduces the main grid exactly).
+    sz = pd.DataFrame([json.loads(l) for l in open(os.path.join(R, "overfeed", "size.jsonl"))]).drop_duplicates("key")
+    g = sz.groupby(["model", "variant", "contamination", "dataset"]).pr_auc.mean().groupby(["model", "variant", "contamination"]).mean()
+    order = ["n25000", "n50000", "n100000", "n200000", "n400000"]
+    rows = []
+    for m in ("autoencoder", "isolation_forest"):
+        for c, lab in ((0.0, "clean"), (0.10, "\\pct{10}")):
+            rows.append(f"{NAME[m]}, {lab} & " + " & ".join(f"{g[(m, v, c)]:.2f}" for v in order) + " \\\\")
+    write("size.tex", "\n".join(rows))
     return sig
 
 
