@@ -127,7 +127,7 @@ const lineOpts = { lineSize: 2.5, lineDataSymbol: "circle", lineDataSymbolSize: 
 {
   const s = pres.addSlide({ masterName: "CONTENT" });
   title(s, "The problem: detectors trust training data nobody can check",
-    "An unsupervised detector learns \"normal\" from unlabeled traffic, which already holds attacks nobody noticed");
+    "An unsupervised detector learns \"normal\" from unlabeled traffic, which may already hold attacks nobody noticed");
   const rq = [["RQ1", "How does detection change as the share of hidden attacks in training rises?"],
     ["RQ2", "Do detectors respond differently, and does that change which one to choose?"],
     ["RQ3", "How do label-free alarm thresholds behave when fitted on contaminated data?"],
@@ -213,7 +213,7 @@ const lineOpts = { lineSize: 2.5, lineDataSymbol: "circle", lineDataSymbolSize: 
     valAxisMaxVal: 1, valAxisMajorUnit: 0.2, showCatAxisTitle: true, catAxisTitle: "Contamination (not to scale)",
     altText: "Line chart of seven detectors over eight contamination levels. LOF falls from 0.77 to 0.36 by 0.5%; the autoencoder from 0.90 to 0.67; ECOD, HBOS and Isolation Forest stay nearly flat until 2%." });
   const rx = 9.0, rw = W - MX - rx;
-  sideCard(s, rx, 1.6, rw, 1.45, "0.25% is enough for LOF", "About 500 attack flows in 200,000. LOF loses a quarter of its score; by 0.5% it is near chance.");
+  sideCard(s, rx, 1.6, rw, 1.45, "0.25% is enough for LOF", "500 attacks in 200,000 flows cost LOF a quarter of its score; at 1% it nears chance (0.23 vs 0.19).");
   sideCard(s, rx, 3.15, rw, 1.3, "Autoencoder: from step one", "−0.05 at 0.1%, −0.14 at 0.25%, −0.36 at 1%.");
   sideCard(s, rx, 4.55, rw, 1.5, "Per-feature hold longer", "Share of clean score kept at 2%: Isolation Forest 98%, HBOS 91%, ECOD 83%; LOF 35%.");
   callout(s, "Finding", "LOF and the autoencoder fall first, and are the two worst at 2% on all four datasets.");
@@ -269,8 +269,8 @@ const lineOpts = { lineSize: 2.5, lineDataSymbol: "circle", lineDataSymbolSize: 
 {
   const s = pres.addSlide({ masterName: "CONTENT" });
   tag(s, "models");
-  title(s, "RQ2: the best clean detector is never the best contaminated one",
-    "Best detector by PR-AUC, clean training data vs 10% contamination · mean of 5 seeds");
+  title(s, "RQ2: the best clean detector is not the best contaminated one",
+    "Best detector by PR-AUC, clean vs 10% contamination · flips on 3 of 4 datasets · mean of 5 seeds");
   const rows = [["CIC-IDS2017", "original"], ["CIC-IDS2017 (corrected)", "corrected"], ["UNSW-NB15", "unsw"],
     ["CSE-CIC-IDS2018", "cse2018"]].map(([n, k]) => {
     const r = D.ranking[k], flips = r.clean[0] !== r.c10[0];
@@ -292,13 +292,13 @@ const lineOpts = { lineSize: 2.5, lineDataSymbol: "circle", lineDataSymbolSize: 
   });
   const rx = MX + lw + 0.35, rw = W - MX - rx, top = y0 + 0.4, h = 4 * rh - 0.12;
   card(s, rx, top, rw, h);
-  s.addText("Why per-feature models hold up", tb({ x: rx + 0.22, y: top + 0.18, w: rw - 0.44, h: 0.35, fontSize: 15, bold: true, color: NAVY }));
+  s.addText("Why per-feature models likely hold up", tb({ x: rx + 0.22, y: top + 0.18, w: rw - 0.44, h: 0.35, fontSize: 15, bold: true, color: NAVY }));
   s.addText([
     { text: "ECOD and HBOS score each feature on its own. ", options: { bold: true } },
     { text: "A dense cluster of hidden attacks only nudges each one-dimensional tail.", options: { breakLine: true } },
     { text: " ", options: { breakLine: true } },
     { text: "Joint-shape models ", options: { bold: true } },
-    { text: "(LOF, autoencoder, One-Class SVM, k-means) learn the cluster itself as normal.", options: {} },
+    { text: "(LOF, autoencoder, One-Class SVM, k-means) can learn the cluster itself as normal; injection tests confirm it for LOF and the autoencoder.", options: {} },
   ], tb({ x: rx + 0.22, y: top + 0.6, w: rw - 0.44, h: h - 0.75, fontSize: 14, color: INK, valign: "middle" }));
   callout(s, "Finding", "Choosing a detector on a clean benchmark picks the one that breaks first. 2018: one attack type dominates.");
   s.addNotes(notes(7));
@@ -422,7 +422,7 @@ const OF_N = (() => {
   title(s, "What the benchmarks hide", "Two dataset properties that change the conclusions if missed");
   const half = (CW - 0.4) / 2;
   [[MX, "UNSW-NB15: a one-feature shortcut", [
-    ["TTL alone", "separates attacks with ROC-AUC 0.99; a 3-rule tree on it reaches 98.6% accuracy"],
+    ["TTL alone", "separates attacks with ROC-AUC 0.99; all 1.88M flows with TTL 31 are benign"],
     ["Keeping it", "lifts clean PR-AUC: autoencoder 0.51 → 0.71"],
     ["Under contamination", "the gain shrinks (0.36 → 0.39 at 1%) and reverses for LOF"]]],
   [MX + half + 0.4, "CSE-CIC-IDS2018: one attack dominates", [
@@ -443,7 +443,7 @@ const OF_N = (() => {
   const s = pres.addSlide({ masterName: "CONTENT" });
   title(s, "Did we answer the questions?", "Each research question and review item, with the evidence behind the answer");
   const rows = [
-    ["RQ1", "Answered", TEAL, "Every detector degrades. LOF and the autoencoder by 0.25%; HBOS and Isolation Forest keep 85% or more of their score at 2%, on all 4 datasets."],
+    ["RQ1", "Answered", TEAL, "Every detector degrades; on CIC-IDS2017, LOF and the autoencoder already at 0.25%. HBOS and Isolation Forest keep 85%+ of their score at 2% on all 4 datasets."],
     ["RQ2", "Answered", TEAL, "Yes: the clean winner loses under contamination on 3 of 4 datasets. ECOD / HBOS are the robust end."],
     ["RQ3", "Answered", TEAL, "99th percentile: 0.2–1.5% false alarms for all 7 detectors. MAD: 0–31%, not comparable."],
     ["Review", "Done", TEAL, "7 detectors, 8-level grid on all 4 datasets, overfitting tested for every detector."],

@@ -50,13 +50,13 @@ T = {
         ["10% hidden attacks", "The same settings gain nothing: every one of them is flat or worse."],
         ["What it means", "An overfit model wins a clean benchmark and buys nothing on contaminated data."],
     ],
-    "finding8": "Capacity is not the problem or the cure: every setting lands on the same contaminated floor.",
+    "finding8": "Capacity is not the problem or the cure: every setting lands on roughly the same contaminated floor.",
     "title9": f"Only {lst(memorisers)} memorise the attacks they saw",
     "cards9": [
         [f"{NAME[m]} memorises", "Orange bar: the attacks it trained on score more normal than unseen ones."]
         for m in memorisers
     ] + [
-        ["The other five do not", f"Within ±{max(other_max, 0.005):.2f} at every setting."],
+        ["The other five do not", f"Within ±{max(other_max, 0.005):.2f} at every setting: no meaningful memorisation."],
     ],
     "finding9": "For most detectors the damage is generalisation, not overfitting: the injected attack type itself becomes normal.",
     "rq_row": ["Overfitting", "Answered", "0F8B8D",
@@ -74,7 +74,7 @@ n8 = ("Now the overfitting test from the review. Overfitting means a model fits 
 n9 = ("Test scores alone cannot prove overfitting, so we also measured it directly. We take the exact attack flows a detector was "
       "trained on, and unseen attacks of the same type from the same time period, and compare their scores. If a detector "
       "memorises, the attacks it saw look more normal than the unseen ones. That gap is what the chart shows. Only "
-      f"{lst(memorisers)} memorise, mostly at their tightest settings. The other five show no gap at all. That is the key "
+      f"{lst(memorisers)} memorise, mostly at their tightest settings. The other five show no meaningful gap, within plus or minus 0.01. That is the key "
       "finding: the autoencoder and Isolation Forest do not fail by memorising the hidden attacks. They learn the whole attack "
       "type as normal, so they miss new attacks of that type just as much.")
 n11 = ("So, did we answer the questions? Yes, all three, on all four datasets, and everything the review asked for is done. "

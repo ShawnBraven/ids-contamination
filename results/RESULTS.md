@@ -330,9 +330,11 @@ relative to what each tree sees.
 **The TTL shortcut in UNSW-NB15** (`figures/unsw_ttl_effect.png`,
 `tables/unsw_ttl_effect.csv`; seeds 0–2, paired)
 
-- TTL alone separates attacks with ROC-AUC 0.991 (`sttl = 31`: 0% attack over
-  1.94M flows; `sttl = 254`: 90% attack). A 3-rule tree on TTL alone reaches
-  98.6% accuracy.
+- TTL alone separates attacks with ROC-AUC 0.99. On the final cleaned data,
+  all 1,880,089 flows with `sttl = 31` are benign, and 66% of the 85,344 flows
+  with `sttl = 254` are attacks. (An earlier draft quoted 98.6% accuracy for a
+  small tree on TTL; on the final data it is 98.2%, against a 96.2% baseline
+  for always predicting benign, so accuracy is not a useful summary here.)
 - Keeping TTL raises clean PR-AUC substantially:
   - Autoencoder: 0.51 → 0.71.
   - Isolation Forest: 0.42 → 0.55.
