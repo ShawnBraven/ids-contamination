@@ -1,0 +1,71 @@
+# Every experimental choice lives here so a run is reproducible from this file
+# alone. Nothing below was tuned on test labels.
+
+paths:
+  raw_original: data/raw/original_cicids2017/extracted
+  raw_corrected: data/raw/corrected_wtmc2021/extracted
+  raw_unsw: data/raw/unsw_nb15/extracted
+  raw_cse2018: data/raw/cse_cic_ids2018_improved/CSECICIDS2018_improved.zip
+  processed: data/processed
+  results: results
+
+# unsw_ttl keeps UNSW-NB15's TTL features (a known shortcut) and is run with
+# fewer seeds only to measure how much that shortcut inflates the scores.
+datasets: [original, corrected, unsw, cse2018, unsw_ttl]
+
+cse2018:
+  target_rows: 2000000    # ~65M flows sampled by whole 5-minute blocks; full data is future work
+  sample_seed: 2018
+
+split:
+  block_minutes: 5        # flows in the same 5-minute window stay on one side
+  test_fraction: 0.30
+  seed: 2017              # fixed: every condition is scored on the SAME test set
+
+training:
+  n_train: 200000         # rows per training set (fit + calibration)
+  calibration_fraction: 0.10  # unlabeled hold-out used only to set thresholds
+  # The finer levels are APPENDED, not sorted in: each level's training set is
+  # shuffled in list order from one RNG, so this order keeps the original
+  # 0/1/5/10% sets byte-identical to the first round of runs.
+  contamination: [0.0, 0.01, 0.05, 0.10, 0.001, 0.0025, 0.005, 0.02]
+  seeds: [0, 1, 2, 3, 4]
+
+preprocess:
+  clip_sigma: 20.0        # keeps one exploding feature from owning the AE loss
+
+models:
+  isolation_forest:
+    n_estimators: 200
+    max_samples: 256      # Liu et al. 2008 default
+  autoencoder:
+    hidden: [64, 32, 16]
+    lr: 0.001
+    batch_size: 512
+    max_epochs: 50
+    patience: 5
+    val_fraction: 0.10
+  lof:
+    n_neighbors: 20       # Breunig et al. 2000 / sklearn default
+    fit_subsample: 20000  # LOF is O(n^2); fitted on a uniform subsample
+  # Second round, added on review. Settings are library defaults or fixed in
+  # advance, never tuned: there are no labels to tune on.
+  kmeans:
+    n_clusters: 20        # fixed a priori, matching LOF's neighbourhood scale
+    n_init: 3
+  ocsvm:
+    nu: 0.1               # upper bound on the training fraction treated as outliers
+    gamma: scale          # sklearn default: 1 / (n_features * Var(X))
+    fit_subsample: 20000  # kernel fit is O(n^2), same subsample size as LOF
+  ecod: {}                # parameter-free
+  hbos:
+    n_bins: 10            # PyOD default
+
+thresholds:
+  primary_percentile: 99.0
+  primary_mad_k: 3.0
+  sweep_percentile: [90.0, 95.0, 97.5, 99.0, 99.5]
+  sweep_mad_k: [2.0, 3.0, 4.0, 5.0, 6.0]
+
+evaluation:
+  fixed_fpr: 0.01

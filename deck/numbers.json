@@ -1,0 +1,168 @@
+{
+  "test_flows": "1.24M",
+  "audit": {
+    "rows": [
+      ["Rows read", "3,119,345", "2,100,814"],
+      ["Blank rows", "288,602", "0"],
+      ["\"Attempted\" flows excluded", "n/a", "9,144"],
+      ["Exact duplicates removed", "513,951", "294,226"],
+      ["Contradictory labels dropped", "82,865", "91,181"],
+      ["Rows with inf/NaN (imputed)", "2,867", "752"],
+      ["Final flows, 78 features", "2,233,927", "1,706,263"]
+    ],
+    "findings": [
+      [{"text": "Broken clock. ", "bold": true}, {"text": "Original timestamps are 12-hour with no AM/PM, so every afternoon attack lands in the morning. Fixed and verified against the published schedule (DDoS 15:56–16:16)."}],
+      [{"text": "Invisible PortScan. ", "bold": true}, {"text": "~76k PortScan flows are feature-identical to benign flows once ports are removed. No flow-feature detector can separate them; dropped as contradictory."}],
+      [{"text": "Two clocks. ", "bold": true}, {"text": "Corrected timestamps sit exactly 5 h after the original's, measured on four attacks."}]
+    ]
+  },
+  "split": {
+    "bullets": [
+      "Each day is cut into 5-minute blocks; whole blocks go to dev (70%) or test (30%)",
+      "Blocks are stratified by their rarest label, so every attack type is tested",
+      "SQL injection lives in a single 3-minute block, so it is test-only",
+      "One fixed split seed: all 120 runs score the same test set"
+    ],
+    "test_orig": "688k", "rate_orig": "18.7%",
+    "test_corr": "552k", "rate_corr": "18.0%"
+  },
+  "results": [
+    {
+      "title": "RQ1: 1% contamination does most of the damage",
+      "sub": "PR-AUC on the held-out test set, mean of 5 seeds (band = ±1 SD)",
+      "fig": "pr_auc.png",
+      "alt": "PR-AUC versus contamination for three detectors on both dataset versions",
+      "callout": ["Finding", "Autoencoder 0.90 → 0.54 and LOF 0.77 → 0.23 at just 1%. Isolation Forest does not move at 1% (Δ −0.003 ± 0.039) and declines gradually to 0.34 at 10%."],
+      "notes": "This is the main result. Both panels show the same story. On clean training data the autoencoder is best on the original dataset, with PR-AUC 0.90, and LOF is close behind. Add just one percent of attacks to the training set and the autoencoder drops to 0.54 and LOF to 0.23, which is near the 0.18 chance level. Isolation Forest starts lowest, around 0.51, but one percent contamination makes no measurable difference to it, and it declines gradually to 0.34 at ten percent. Every drop at 5 and 10 percent is significant under a paired test across the five seeds. The answer to RQ1: performance falls for every detector, and most of the damage is done by the first one percent."
+    },
+    {
+      "title": "RQ2: the ranking reverses once training data is realistic",
+      "sub": "Per-type ROC-AUC: the attack types that get injected are the ones that disappear",
+      "fig": "masking_original.png",
+      "alt": "Per-attack-type ROC-AUC versus contamination for DoS Hulk, DDoS and FTP-Patator under each detector",
+      "callout": ["Mechanism", "LOF (k = 20) calls a type normal once roughly tens of its flows sit in the fit sample: FTP-Patator falls 0.90 → 0.23 when ~39 are injected. Isolation Forest splits randomly rather than by density, so small clusters barely move it."],
+      "notes": "RQ2 asks whether the detectors respond differently. They do, enough that the ranking reverses: on clean data it is autoencoder, then LOF, then Isolation Forest; by five percent Isolation Forest is best on both datasets. This slide shows why. Each line is one attack type's ROC-AUC against benign traffic. DoS Hulk and DDoS dominate the injected attacks, and they are the ones LOF and the autoencoder lose first. FTP-Patator is rare, so LOF only loses it at ten percent, when about 39 FTP flows land in its 20-thousand-flow fit sample, comparable to its k of 20. Once a type has enough injected neighbours, LOF sees a dense region and calls it normal. The autoencoder does the same thing more slowly by learning to reconstruct the injected traffic. Isolation Forest isolates points with random splits, so a small injected cluster changes it least. It is a trend, not a hard threshold: slowloris, with about 30 flows, mostly survives."
+    },
+    {
+      "title": "Which attacks get masked depends on what leaked into training",
+      "sub": "ROC-AUC per attack type vs benign, original dataset",
+      "fig": "per_attack_original.png",
+      "figW": 8.6,
+      "alt": "Heatmap of ROC-AUC per attack type, detector and contamination level",
+      "side": [
+        [{"text": "LOF loses types in order of injected count: ", "bold": true}, {"text": "DoS Hulk and DDoS at 1%, then GoldenEye, SSH- and FTP-Patator by 10%."}],
+        [{"text": "Rare types are untouched: ", "bold": true}, {"text": "XSS, Heartbleed and Infiltration barely change, because almost none were injected."}],
+        [{"text": "Isolation Forest is flat ", "bold": true}, {"text": "on 11 of 14 types even at 10%."}],
+        [{"text": "Hard for every model: ", "bold": true}, {"text": "SQL injection (21 flows) and Bot stay at 0.6–0.75 even on clean data."}]
+      ],
+      "notes": "Here is the same effect for every attack type. Read across a row: for LOF, the rows that turn pale are exactly the attack types that made up most of the contamination, and they go in order of how many were injected. The rare types, such as XSS, Heartbleed and Infiltration, keep their scores, because almost none of them leaked into training. Isolation Forest's columns are nearly flat. A few types, SQL injection and Bot, are hard for everyone even with clean training data, which is a property of the features, not of contamination."
+    },
+    {
+      "title": "RQ3: percentile thresholds keep their promise; MAD thresholds do not",
+      "sub": "Test recall and false-positive rate under the two label-free rules, original dataset",
+      "fig": "thresholds_original.png",
+      "figW": 8.4,
+      "alt": "Recall and false-positive rate under the 99th percentile and median plus 3 MAD rules for each detector",
+      "side": [
+        [{"text": "99th percentile ", "bold": true}, {"text": "holds FPR between 0.8% and 1.2% for every model at every level. Contamination costs recall instead (AE 0.58 → 0.06 at 1%)."}],
+        [{"text": "median + 3·MAD ", "bold": true}, {"text": "is not comparable across models: 12–25% FPR for AE and LOF, but 0% for Isolation Forest, which never fires."}],
+        [{"text": "The rule can matter as much as the model: ", "bold": true}, {"text": "Isolation Forest F1 is 0.62 at p90 but 0.03 at p99."}]
+      ],
+      "notes": "RQ3 is about thresholds chosen without labels, using an unlabeled calibration slice that is just as contaminated as the training set. The percentile rule does what it promises: the 99th percentile gives about a one percent false-positive rate for every model at every contamination level. What contamination takes away is recall. The MAD rule behaves very differently by model: for the autoencoder and LOF it flags 12 to 25 percent of benign traffic, which nobody could operate, and for Isolation Forest it never fires at all. The bigger lesson: Isolation Forest's F1 goes from 0.03 to 0.62 just by moving from the 99th to the 90th percentile. The threshold can matter as much as the model."
+    },
+    {
+      "title": "Why Isolation Forest's threshold misses: its top 1% is benign",
+      "sub": "Test score distributions, seed 0; dashed line = 99th-percentile threshold from calibration",
+      "fig": "scores_original.png",
+      "alt": "Histograms of benign and attack anomaly scores for each detector at 0% and 10% contamination",
+      "callout": ["Read", "Isolation Forest ranks attacks above most benign flows, but a tail of benign outliers sits above them, so a strict threshold flags those. At 10% the autoencoder has learned to reconstruct attacks: both classes collapse toward zero."],
+      "notes": "This explains the threshold behaviour. Top left: Isolation Forest scores attacks, in orange, higher than most benign traffic, in blue. But a thin tail of benign outliers scores higher still, and the 99th-percentile threshold sits in that tail, past nearly every attack. That is why its ranking metrics are decent while its F1 at p99 is near zero. Middle column: on clean data the autoencoder separates attacks well; at ten percent contamination it has learned to reconstruct them, and both classes collapse near zero. LOF does the same in the right column."
+    },
+    {
+      "title": "Cost: the autoencoder is the slowest to train and cheapest to run",
+      "sub": "Mean over seeds at 0% contamination; log scale",
+      "fig": "runtime.png",
+      "alt": "Bar charts of training time and inference cost per detector and dataset",
+      "callout": ["Trade-off", "Isolation Forest trains in 0.7 s and scores at 12 µs/flow on CPU. The autoencoder takes 36 s on an RTX 3070 but scores at 0.1 µs/flow. LOF is the most expensive to score (40 µs/flow) even fitted on a 20k subsample."],
+      "notes": "Briefly, cost. Isolation Forest trains in under a second. The autoencoder takes about 36 seconds on the laptop GPU but is by far the cheapest to score per flow. LOF has to compare every test flow against its fit sample, so it is the most expensive to score, even though we fit it on a twenty-thousand-flow subsample. Combined with its contamination sensitivity, LOF is the weakest choice in this setting."
+    }
+  ],
+  "compare": {
+    "title": "Same story on both dataset versions; absolute scores differ",
+    "sub": "PR-AUC, mean ± SD over 5 seeds",
+    "rows": [
+      ["Original · Autoencoder", "0.901 ± 0.011", "0.543 ± 0.016", "0.323 ± 0.020", "0.258 ± 0.019", "−0.643"],
+      ["Original · LOF", "0.773 ± 0.010", "0.229 ± 0.016", "0.253 ± 0.013", "0.232 ± 0.012", "−0.540"],
+      ["Original · Isolation Forest", "0.511 ± 0.030", "0.509 ± 0.019", "0.439 ± 0.029", "0.342 ± 0.021", "−0.170"],
+      ["Corrected · Autoencoder", "0.686 ± 0.031", "0.395 ± 0.019", "0.267 ± 0.004", "0.231 ± 0.010", "−0.456"],
+      ["Corrected · LOF", "0.756 ± 0.023", "0.233 ± 0.013", "0.210 ± 0.009", "0.182 ± 0.004", "−0.574"],
+      ["Corrected · Isolation Forest", "0.429 ± 0.025", "0.409 ± 0.025", "0.334 ± 0.020", "0.255 ± 0.012", "−0.173"]
+    ],
+    "bullets": [
+      "Contamination sensitivity replicates: steep AE and LOF collapse, gradual IF decline, IF best by 5% on both versions",
+      "Clean-data accuracy does not: the autoencoder scores 0.90 on the original but 0.69 on the corrected flows",
+      "So claims about absolute accuracy depend on the dataset version; claims about contamination sensitivity do not"
+    ]
+  },
+  "limits": {
+    "data": [
+      "2017 lab traffic: 25 simulated users on one network, so external validity is limited",
+      "Natural attack mix: contamination is mostly DoS Hulk and DDoS, so a different mix would mask different types",
+      "Excluded: ~76k PortScan flows identical to benign flows, and 9,144 \"Attempted\" flows",
+      "SQL injection is test-only (a single 3-minute block)"
+    ],
+    "design": [
+      "Hyperparameters fixed in advance and never tuned: there are no labels to tune on. LOF's k likely moves where masking begins",
+      "LOF is fitted on a 20k subsample, so its injected counts are 10× smaller than the other models'",
+      "Thresholds are calibrated on contaminated data, which is deliberate and realistic, but it means recall bounds are pessimistic",
+      "Five seeds support the paired intervals we report, not fine-grained rankings"
+    ],
+    "not_claimed": "No detector is \"best\" in general. The result is that the ranking depends on contamination, and that clean benchmarks overstate deep and density-based detectors."
+  },
+  "next": [
+    ["Paper draft", "Methods and results are already written up in results/RESULTS.md; turn them into the paper-style report"],
+    ["Sensitivity check on LOF k and autoencoder width", "Does masking onset move with k, as the mechanism predicts? Still label-free"],
+    ["Reproducibility pass", "Clean checkout → prepare → run → analyze; push the repository with README, requirements and LICENSE"],
+    ["Optional: Streamlit demo", "The one planned extension not yet started, only if the above is done"]
+  ],
+  "ask": "Feedback wanted: is a finer contamination grid (0.1%, 0.5%, 2%) worth adding to pin down where the crossover happens?",
+  "backup": [
+    {"title": "Backup: recall at a fixed 1% false-positive rate", "sub": "The operational view: how much is caught if false alarms are capped at 1%",
+     "fig": "recall_at_1pct_fpr.png", "alt": "Recall at 1% false-positive rate versus contamination",
+     "notes": "Backup. Recall at a fixed one percent false-positive rate. The autoencoder and LOF catch about 60 percent of attacks on clean original data and almost nothing at one percent contamination. Isolation Forest is low throughout, for the tail-of-benign-outliers reason shown earlier."},
+    {"title": "Backup: ROC-AUC", "sub": "Secondary threshold-free metric", "fig": "roc_auc.png", "alt": "ROC-AUC versus contamination",
+     "notes": "Backup. ROC-AUC tells the same story as PR-AUC. LOF falls to roughly 0.5, which is chance."},
+    {"title": "Backup: per-attack-type detection, corrected dataset", "sub": "ROC-AUC per attack type vs benign", "fig": "per_attack_corrected.png", "figW": 8.6,
+     "alt": "Per-attack heatmap, corrected dataset",
+     "side": [[{"text": "Same masking pattern ", "bold": true}, {"text": "as the original: injected-heavy types fade first under LOF and the autoencoder."}],
+              [{"text": "Fewer web attacks remain ", "bold": true}, {"text": "once \"Attempted\" flows are excluded (XSS: 9 test flows)."}]],
+     "notes": "Backup. The corrected dataset's per-attack heatmap shows the same masking pattern."},
+    {"title": "Backup: thresholds, corrected dataset", "sub": "Recall and false-positive rate under the two label-free rules", "fig": "thresholds_corrected.png", "figW": 8.4,
+     "alt": "Threshold rules on the corrected dataset",
+     "side": [[{"text": "Percentile FPR is stable again ", "bold": true}, {"text": "(between 0.8% and 1.1%)."}],
+              [{"text": "MAD is worse here: ", "bold": true}, {"text": "the autoencoder flags 18–25% of benign traffic."}]],
+     "notes": "Backup. Threshold behaviour on the corrected dataset matches the original: percentile rules hold their FPR, MAD varies wildly by model."},
+    {"title": "Backup: masking, corrected dataset", "sub": "Per-type ROC-AUC vs contamination", "fig": "masking_corrected.png", "alt": "Masking figure, corrected dataset",
+     "notes": "Backup. The masking mechanism on the corrected dataset."}
+  ],
+  "refs": [
+    "Y. Mirsky, T. Doitshman, Y. Elovici, and A. Shabtai, \"Kitsune: An ensemble of autoencoders for online network intrusion detection,\" in Proc. NDSS, 2018. doi:10.14722/ndss.2018.23204",
+    "F. T. Liu, K. M. Ting, and Z.-H. Zhou, \"Isolation forest,\" in Proc. IEEE ICDM, 2008, pp. 413–422. doi:10.1109/ICDM.2008.17",
+    "\"Mask-based self-supervised network intrusion detection system,\" Applied Soft Computing, vol. 181, Art. no. 113498, 2025. doi:10.1016/j.asoc.2025.113498",
+    "G. Engelen, V. Rimmer, and W. Joosen, \"Troubleshooting an intrusion detection dataset: The CICIDS2017 case study,\" in Proc. IEEE SPW, 2021. doi:10.1109/SPW53761.2021.00009",
+    "I. Sharafaldin, A. Habibi Lashkari, and A. A. Ghorbani, \"Toward generating a new intrusion detection dataset and intrusion traffic characterization,\" in Proc. ICISSP, 2018, pp. 108–116. doi:10.5220/0006639801080116",
+    "M. M. Breunig, H.-P. Kriegel, R. T. Ng, and J. Sander, \"LOF: Identifying density-based local outliers,\" in Proc. ACM SIGMOD, 2000, pp. 93–104. doi:10.1145/342009.335388",
+    "F. Pedregosa et al., \"Scikit-learn: Machine learning in Python,\" JMLR, vol. 12, pp. 2825–2830, 2011.",
+    "A. Paszke et al., \"PyTorch: An imperative style, high-performance deep learning library,\" in Proc. NeurIPS, 2019."
+  ],
+  "notes": {
+    "title": "Good afternoon. This is our progress update on unsupervised network intrusion detection under training-data contamination. Last time we proposed the study. Today we have Weeks 1 through 5 done: the data audit, a leakage-aware pipeline, 120 training runs, and the evaluation, which answers all three research questions. Week 6 is the paper.",
+    "status": "Quick status. Weeks 1 to 5 are done. We met the minimum deliverable and added two of the three extensions we listed: LOF as a third detector, and the Engelen et al. corrected version of CIC-IDS2017 as a second test bed. That gives 2 datasets, 3 detectors, 4 contamination levels and 5 seeds: 120 training runs, each scored against a fixed held-out test set. The only extension not started is the Streamlit demo.",
+    "audit": "Week 1 was the data audit, and it mattered. In the original release, almost 290 thousand rows are completely blank, half a million are exact duplicates, and about 83 thousand appear with contradictory labels. Three findings shaped the pipeline. First, the original timestamps use a 12-hour clock with no AM or PM, so a naive parse puts every afternoon attack in the morning. We fixed it and checked against the published attack schedule. Second, about 76 thousand PortScan flows are identical to benign flows once you drop ports, which we must drop because they leak the lab setup. No flow-based detector can separate those, so we dropped them as contradictory. Third, the corrected version's clock is offset by exactly five hours, which we measured rather than assumed.",
+    "split": "Week 2 was the split, which we promised would be leakage-aware. Each day is cut into five-minute blocks, and whole blocks go to development or test. Flows from the same session therefore never straddle the split. Blocks are stratified by their rarest label, so every attack type is tested. Two checks are asserted in code, not just hoped for: no block on both sides, and zero identical flows shared between dev and test. All 120 runs score the same test set: 688 thousand flows for the original, 552 thousand for the corrected, both about 18 percent attack.",
+    "setup": "Weeks 3 and 4: the experiment as it actually ran. Each training set has 200 thousand flows. The design detail that makes the comparison clean is nesting: for a given seed, all four contamination levels share one benign sample, and the one-percent attacks are a subset of the five-percent attacks, which are a subset of the ten-percent attacks. So contamination is the only thing that differs. Attacks come in their natural proportions. Ten percent of each training set is held back, unlabeled and equally contaminated, to calibrate thresholds. The three detectors all produce aligned scores where higher means more anomalous. Hyperparameters were fixed in advance; nothing was tuned on test labels.",
+    "compare": "Running everything on both dataset versions lets us separate two kinds of claims. The contamination-sensitivity story replicates exactly: steep collapse for the autoencoder and LOF, gradual decline for Isolation Forest, and Isolation Forest on top by five percent. Absolute accuracy does not replicate: the autoencoder's clean score drops from 0.90 to 0.69 on the corrected flows. So anyone reporting a single accuracy number on CIC-IDS2017 is reporting something about the dataset version as much as the model.",
+    "limits": "These are the limits we will report in the paper. On the data side: it is 2017 lab traffic, the contamination mix is dominated by two DoS types, and we excluded some flows for principled reasons. On the design side: hyperparameters are fixed because the setting has no labels to tune on, LOF uses a subsample, and the thresholds are calibrated on contaminated data on purpose. What we are not claiming is that any detector is best in general.",
+    "next": "Week 6: the paper draft first, since methods and results are already written up in the repository. Then a small sensitivity check on LOF's k, because our mechanism predicts masking should start later with a larger k, which is a direct test of the explanation. Then a clean-checkout reproducibility pass, and the demo only if time allows. One question for you: would a finer contamination grid, such as 0.1, 0.5 and 2 percent, be worth adding to locate the crossover more precisely?"
+  }
+}

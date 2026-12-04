@@ -1,0 +1,120 @@
+{
+  "rows_read": 2100814,
+  "attempted_dropped": 9144,
+  "attempted_by_label": {
+    "DoS Slowhttptest - Attempted": 3369,
+    "DoS slowloris - Attempted": 1731,
+    "Bot - Attempted": 1470,
+    "Web Attack - Brute Force - Attempted": 1214,
+    "Web Attack - XSS - Attempted": 652,
+    "DoS Hulk - Attempted": 593,
+    "DoS GoldenEye - Attempted": 80,
+    "Infiltration - Attempted": 16,
+    "FTP-Patator - Attempted": 11,
+    "SSH-Patator - Attempted": 8
+  },
+  "unparsed_timestamps": 0,
+  "labels_before_dedup": {
+    "BENIGN": 1657693,
+    "PortScan": 159151,
+    "DoS Hulk": 158469,
+    "DDoS": 95123,
+    "DoS GoldenEye": 7567,
+    "DoS slowloris": 4001,
+    "FTP-Patator": 3973,
+    "SSH-Patator": 2980,
+    "DoS Slowhttptest": 1742,
+    "Bot": 738,
+    "Web Attack - Brute Force": 151,
+    "Infiltration": 32,
+    "Web Attack - XSS": 27,
+    "Web Attack - Sql Injection": 12,
+    "Heartbleed": 11
+  },
+  "inf_values": 941,
+  "nan_values": 1407,
+  "rows_with_inf_or_nan": 752,
+  "label_conflict_rows_dropped": 91181,
+  "exact_duplicate_rows_dropped": 294226,
+  "exact_duplicates_by_label": {
+    "BENIGN": 212591,
+    "PortScan": 81219,
+    "DoS slowloris": 405,
+    "DoS Slowhttptest": 11
+  },
+  "rows_final": 1706263,
+  "n_features": 78,
+  "leakage_checks": {
+    "blocks_on_both_sides": 0,
+    "cross_split_exact_duplicates": 0
+  },
+  "split_counts": {
+    "BENIGN": {
+      "dev": 977428,
+      "test": 452865
+    },
+    "Bot": {
+      "dev": 628,
+      "test": 110
+    },
+    "DDoS": {
+      "dev": 64692,
+      "test": 30431
+    },
+    "DoS GoldenEye": {
+      "dev": 4496,
+      "test": 3071
+    },
+    "DoS Hulk": {
+      "dev": 97998,
+      "test": 60471
+    },
+    "DoS Slowhttptest": {
+      "dev": 640,
+      "test": 1091
+    },
+    "DoS slowloris": {
+      "dev": 2287,
+      "test": 1309
+    },
+    "FTP-Patator": {
+      "dev": 2955,
+      "test": 1018
+    },
+    "Heartbleed": {
+      "dev": 7,
+      "test": 4
+    },
+    "Infiltration": {
+      "dev": 23,
+      "test": 9
+    },
+    "PortScan": {
+      "dev": 748,
+      "test": 812
+    },
+    "SSH-Patator": {
+      "dev": 2252,
+      "test": 728
+    },
+    "Web Attack - Brute Force": {
+      "dev": 102,
+      "test": 49
+    },
+    "Web Attack - Sql Injection": {
+      "dev": 0,
+      "test": 12
+    },
+    "Web Attack - XSS": {
+      "dev": 18,
+      "test": 9
+    }
+  },
+  "n_blocks": {
+    "dev": 344,
+    "test": 152
+  },
+  "labels_missing_from_a_side": [
+    "Web Attack - Sql Injection"
+  ]
+}

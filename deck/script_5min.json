@@ -1,0 +1,74 @@
+{
+  "title": "Unsupervised Network Intrusion Detection: What Contaminated Training Data Does",
+  "subtitle": "Progress update, 5 minutes · 11/12/2026",
+  "slides": [
+    {
+      "n": 1,
+      "time": "0:00–0:44",
+      "heading": "Title and progress since the proposal",
+      "text": "Good afternoon. Last time we proposed this study; today we have results. Unsupervised intrusion detectors learn what normal traffic looks like from unlabeled data, but real unlabeled data may already contain attacks. We measured what that hidden contamination does. Since the proposal we ran 426 training runs: three detectors, four contamination levels, five seeds, on four datasets. That is CIC-IDS2017 and its corrected version, plus two we added: UNSW-NB15, from a different lab, and CSE-CIC-IDS2018. Every test set is split by whole five-minute blocks, so nothing leaks."
+    },
+    {
+      "n": 2,
+      "time": "0:44–1:24",
+      "heading": "The collapse happens on every dataset",
+      "text": "First question: what does contamination do? Each bar is how much accuracy a detector loses when just one percent of its training data is attacks. On all four datasets the autoencoder loses 31 to 42 percent, and LOF loses 35 to 70 percent. Isolation Forest loses almost nothing: under 10 percent everywhere, and under 1 percent on two datasets. So one percent of hidden attacks is enough to break the deep and density-based detectors, and that holds on every dataset we tried."
+    },
+    {
+      "n": 3,
+      "time": "1:24–2:12",
+      "heading": "The ranking flips on three of four datasets",
+      "text": "Second question: do the detectors respond differently? Yes. On clean data the autoencoder or LOF is best. With ten percent contamination, Isolation Forest is best on three of the four datasets. The exception, CSE-CIC-IDS2018, is the interesting one. There, one attack type, DoS Hulk, is 80 percent of the injected attacks and 91 percent of the test attacks. With that much of one attack in training, even Isolation Forest learns it as normal, and every detector ends up below chance. So Isolation Forest is more robust only while no single attack type dominates the contamination."
+    },
+    {
+      "n": 4,
+      "time": "2:12–3:06",
+      "heading": "Why: whatever leaks into training becomes normal",
+      "text": "Why does this happen? This chart follows four attack types under LOF. The common ones, DoS Hulk and DDoS, fill the injected data, so dozens of them sit in training, LOF learns them as a dense normal cluster, and their detection drops to chance. Rare types survive longer, and very rare XSS is never masked. We tested this with 150 more runs. Inject one attack type at a time, and only that type is masked. Raise LOF's neighbourhood size, and masking starts later. And Isolation Forest's robustness comes partly from each tree seeing few flows, which is exactly why one huge attack type can still overwhelm it."
+    },
+    {
+      "n": 5,
+      "time": "3:06–3:45",
+      "heading": "Label-free thresholds",
+      "text": "Third question: alert thresholds without labels. The percentile rule is predictable: it keeps false alarms at about one percent for every detector at every contamination level. Contamination costs recall instead. The median-plus-MAD rule is not comparable across models: 13 percent false alarms for two detectors and none at all for Isolation Forest. And the threshold matters as much as the model: Isolation Forest's F1 goes from 0.03 to 0.62 just by moving from the 99th to the 90th percentile."
+    },
+    {
+      "n": 6,
+      "heading": "Research questions: answered so far, and what could change them",
+      "text": "Here is where our research questions stand, and what could still change each answer. Question one is answered on all four datasets: one percent contamination breaks the deep and density-based detectors. The full 2018 data, or attacks never seen in training, could change how large that effect is. Question two is answered, conditionally: Isolation Forest is more robust only while no single attack dominates; a dominance test could move that boundary. Question three holds everywhere, and calibrating on clean data would show how much recall the threshold itself costs.",
+      "time": "3:45–4:30"
+    },
+    {
+      "n": 7,
+      "time": "4:30–4:46",
+      "heading": "Takeaway and what is left",
+      "text": "To sum up: contamination breaks deep and density-based detectors on every dataset, and Isolation Forest's advantage is conditional. Next: the rigour checks, the paper and a public repository. Thank you, happy to take questions."
+    }
+  ],
+  "qa": [
+    [
+      "Why did you remove TTL from UNSW-NB15?",
+      "TTL alone identifies the attacks with 0.99 ROC-AUC, because it reveals which lab machine sent the traffic, not what the traffic does. We ran it both ways: TTL inflates clean scores (autoencoder 0.51 → 0.71), but under contamination most of that gain disappears."
+    ],
+    [
+      "Why is CSE-CIC-IDS2018 sampled, and is the sample biased?",
+      "The full data is 65 million flows and does not fit in memory. We kept 94 whole five-minute blocks so the split stays leakage-safe. That sample is 34% attack and mostly DoS Hulk, which we report as a limitation; running all the flows is planned."
+    ],
+    [
+      "How do you know the masking explanation is right and not just a correlation?",
+      "We tested it causally: injecting one attack type at a time masks only that type (LOF −0.37 to −0.46; other types within ±0.02), and changing LOF's k moves where masking starts, as predicted."
+    ],
+    [
+      "Isn't Isolation Forest just better?",
+      "Not in general. It is weaker on clean data, it fails when one attack type dominates the contamination (CSE-CIC-IDS2018), and part of its robustness comes from its small default sample size. Its advantage is conditional."
+    ],
+    [
+      "Were hyperparameters tuned?",
+      "No. They were fixed in advance because the unsupervised setting has no labels to tune on. Our follow-ups show LOF's k and Isolation Forest's sample size matter; an autoencoder sensitivity check is next."
+    ],
+    [
+      "How reliable are the differences?",
+      "Each condition uses 5 seeds on nested training sets, and we report paired 95% confidence intervals. The main drops are many times larger than seed-to-seed variation."
+    ]
+  ]
+}

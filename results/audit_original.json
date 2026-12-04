@@ -1,0 +1,116 @@
+{
+  "rows_read": 3119345,
+  "blank_rows_dropped": 288602,
+  "fwd_header_length_dup_identical_frac": 1.0,
+  "unparsed_timestamps": 0,
+  "labels_before_dedup": {
+    "BENIGN": 2273097,
+    "DoS Hulk": 231073,
+    "PortScan": 158930,
+    "DDoS": 128027,
+    "DoS GoldenEye": 10293,
+    "FTP-Patator": 7938,
+    "SSH-Patator": 5897,
+    "DoS slowloris": 5796,
+    "DoS Slowhttptest": 5499,
+    "Bot": 1966,
+    "Web Attack - Brute Force": 1507,
+    "Web Attack - XSS": 652,
+    "Infiltration": 36,
+    "Web Attack - Sql Injection": 21,
+    "Heartbleed": 11
+  },
+  "inf_values": 4376,
+  "nan_values": 1358,
+  "rows_with_inf_or_nan": 2867,
+  "label_conflict_rows_dropped": 82865,
+  "exact_duplicate_rows_dropped": 513951,
+  "exact_duplicates_by_label": {
+    "BENIGN": 374223,
+    "PortScan": 80757,
+    "DoS Hulk": 53125,
+    "SSH-Patator": 2678,
+    "FTP-Patator": 2005,
+    "Bot": 429,
+    "DoS slowloris": 411,
+    "DoS Slowhttptest": 271,
+    "Web Attack - Brute Force": 37,
+    "DDoS": 8,
+    "DoS GoldenEye": 7
+  },
+  "rows_final": 2233927,
+  "n_features": 78,
+  "leakage_checks": {
+    "blocks_on_both_sides": 0,
+    "cross_split_exact_duplicates": 0
+  },
+  "split_counts": {
+    "BENIGN": {
+      "dev": 1338451,
+      "test": 559241
+    },
+    "Bot": {
+      "dev": 852,
+      "test": 565
+    },
+    "DDoS": {
+      "dev": 88454,
+      "test": 39559
+    },
+    "DoS GoldenEye": {
+      "dev": 6164,
+      "test": 4122
+    },
+    "DoS Hulk": {
+      "dev": 96843,
+      "test": 75872
+    },
+    "DoS Slowhttptest": {
+      "dev": 2622,
+      "test": 2606
+    },
+    "DoS slowloris": {
+      "dev": 3085,
+      "test": 2298
+    },
+    "FTP-Patator": {
+      "dev": 3984,
+      "test": 1949
+    },
+    "Heartbleed": {
+      "dev": 7,
+      "test": 4
+    },
+    "Infiltration": {
+      "dev": 26,
+      "test": 10
+    },
+    "PortScan": {
+      "dev": 1638,
+      "test": 213
+    },
+    "SSH-Patator": {
+      "dev": 2179,
+      "test": 1040
+    },
+    "Web Attack - Brute Force": {
+      "dev": 900,
+      "test": 570
+    },
+    "Web Attack - Sql Injection": {
+      "dev": 0,
+      "test": 21
+    },
+    "Web Attack - XSS": {
+      "dev": 469,
+      "test": 183
+    }
+  },
+  "n_blocks": {
+    "dev": 346,
+    "test": 150
+  },
+  "labels_missing_from_a_side": [
+    "Web Attack - Sql Injection"
+  ]
+}

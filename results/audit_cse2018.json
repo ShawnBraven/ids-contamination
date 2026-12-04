@@ -1,0 +1,137 @@
+{
+  "files": [
+    "Friday-02-03-2018.csv",
+    "Friday-16-02-2018.csv",
+    "Friday-23-02-2018.csv",
+    "Thursday-01-03-2018.csv",
+    "Thursday-15-02-2018.csv",
+    "Thursday-22-02-2018.csv",
+    "Tuesday-20-02-2018.csv",
+    "Wednesday-14-02-2018.csv",
+    "Wednesday-21-02-2018.csv",
+    "Wednesday-28-02-2018.csv"
+  ],
+  "effective_rows_full": 62888908,
+  "labels_full": {
+    "BENIGN": 59353486,
+    "DoS Hulk": 1803160,
+    "DDoS-HOIC": 1082293,
+    "DDoS-LOIC-HTTP": 289328,
+    "Botnet Ares": 142921,
+    "SSH-BruteForce": 94197,
+    "Infiltration - NMAP Portscan": 89374,
+    "DoS GoldenEye": 22560,
+    "DoS Slowloris": 8490,
+    "DDoS-LOIC-UDP": 2527,
+    "Infiltration - Communication Victim Attacker": 204,
+    "Web Attack - Brute Force": 131,
+    "Web Attack - XSS": 113,
+    "Infiltration - Dropbox Download": 85,
+    "Web Attack - SQL": 39
+  },
+  "blocks_total": 1580,
+  "blocks_kept": 94,
+  "rows_in_kept_blocks": 6501446,
+  "attempted_dropped_full": 306237,
+  "rows_read": 6501446,
+  "unparsed_timestamps": 0,
+  "labels_before_dedup": {
+    "BENIGN": 4317117,
+    "DoS Hulk": 1803160,
+    "DDoS-HOIC": 259560,
+    "DDoS-LOIC-HTTP": 73742,
+    "SSH-BruteForce": 20769,
+    "DoS GoldenEye": 14742,
+    "Botnet Ares": 5205,
+    "DoS Slowloris": 3337,
+    "Infiltration - NMAP Portscan": 2822,
+    "DDoS-LOIC-UDP": 882,
+    "Infiltration - Dropbox Download": 33,
+    "Web Attack - SQL": 29,
+    "Web Attack - XSS": 20,
+    "Web Attack - Brute Force": 16,
+    "Infiltration - Communication Victim Attacker": 12
+  },
+  "inf_values": 14,
+  "nan_values": 0,
+  "rows_with_inf_or_nan": 7,
+  "label_conflict_rows_dropped": 0,
+  "exact_duplicate_rows_dropped": 984698,
+  "exact_duplicates_by_label": {
+    "BENIGN": 982878,
+    "Infiltration - NMAP Portscan": 1820
+  },
+  "rows_final": 5516748,
+  "n_features": 83,
+  "leakage_checks": {
+    "blocks_on_both_sides": 0,
+    "cross_split_exact_duplicates": 0
+  },
+  "split_counts": {
+    "BENIGN": {
+      "dev": 2357525,
+      "test": 976714
+    },
+    "Botnet Ares": {
+      "dev": 3865,
+      "test": 1340
+    },
+    "DDoS-HOIC": {
+      "dev": 251646,
+      "test": 7914
+    },
+    "DDoS-LOIC-HTTP": {
+      "dev": 50717,
+      "test": 23025
+    },
+    "DDoS-LOIC-UDP": {
+      "dev": 602,
+      "test": 280
+    },
+    "DoS GoldenEye": {
+      "dev": 10679,
+      "test": 4063
+    },
+    "DoS Hulk": {
+      "dev": 1339865,
+      "test": 463295
+    },
+    "DoS Slowloris": {
+      "dev": 2288,
+      "test": 1049
+    },
+    "Infiltration - Communication Victim Attacker": {
+      "dev": 9,
+      "test": 3
+    },
+    "Infiltration - Dropbox Download": {
+      "dev": 20,
+      "test": 13
+    },
+    "Infiltration - NMAP Portscan": {
+      "dev": 848,
+      "test": 154
+    },
+    "SSH-BruteForce": {
+      "dev": 15574,
+      "test": 5195
+    },
+    "Web Attack - Brute Force": {
+      "dev": 11,
+      "test": 5
+    },
+    "Web Attack - SQL": {
+      "dev": 21,
+      "test": 8
+    },
+    "Web Attack - XSS": {
+      "dev": 15,
+      "test": 5
+    }
+  },
+  "n_blocks": {
+    "dev": 67,
+    "test": 27
+  },
+  "labels_missing_from_a_side": []
+}

@@ -1,0 +1,86 @@
+{
+  "rows_read": 2540047,
+  "ttl_kept": true,
+  "label_category_disagreements": 0,
+  "unparsed_timestamps": 0,
+  "labels_before_dedup": {
+    "BENIGN": 2218764,
+    "Generic": 215481,
+    "Exploits": 44525,
+    "Fuzzers": 24246,
+    "DoS": 16353,
+    "Reconnaissance": 13987,
+    "Analysis": 2677,
+    "Backdoor": 2329,
+    "Shellcode": 1511,
+    "Worms": 174
+  },
+  "inf_values": 0,
+  "nan_values": 4207903,
+  "rows_with_inf_or_nan": 1452844,
+  "label_conflict_rows_dropped": 42284,
+  "exact_duplicate_rows_dropped": 483494,
+  "exact_duplicates_by_label": {
+    "BENIGN": 279377,
+    "Generic": 196273,
+    "Reconnaissance": 3197,
+    "Exploits": 2544,
+    "Fuzzers": 1851,
+    "Analysis": 142,
+    "DoS": 59,
+    "Shellcode": 51
+  },
+  "rows_final": 2014269,
+  "n_features": 52,
+  "leakage_checks": {
+    "blocks_on_both_sides": 0,
+    "cross_split_exact_duplicates": 0
+  },
+  "split_counts": {
+    "Analysis": {
+      "dev": 278,
+      "test": 163
+    },
+    "BENIGN": {
+      "dev": 1351115,
+      "test": 587284
+    },
+    "Backdoor": {
+      "dev": 238,
+      "test": 109
+    },
+    "DoS": {
+      "dev": 2536,
+      "test": 1084
+    },
+    "Exploits": {
+      "dev": 17703,
+      "test": 7693
+    },
+    "Fuzzers": {
+      "dev": 13047,
+      "test": 5657
+    },
+    "Generic": {
+      "dev": 12006,
+      "test": 5211
+    },
+    "Reconnaissance": {
+      "dev": 5940,
+      "test": 2598
+    },
+    "Shellcode": {
+      "dev": 1015,
+      "test": 433
+    },
+    "Worms": {
+      "dev": 120,
+      "test": 39
+    }
+  },
+  "n_blocks": {
+    "dev": 203,
+    "test": 90
+  },
+  "labels_missing_from_a_side": []
+}

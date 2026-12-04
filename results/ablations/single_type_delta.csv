@@ -1,0 +1,211 @@
+model,injected,label,mean,std
+autoencoder,DDoS,Bot,-0.0219,0.0584
+autoencoder,DDoS,DDoS,-0.169,0.0146
+autoencoder,DDoS,DoS GoldenEye,0.0019,0.0133
+autoencoder,DDoS,DoS Hulk,-0.0133,0.0082
+autoencoder,DDoS,DoS Slowhttptest,-0.0024,0.0001
+autoencoder,DDoS,DoS slowloris,-0.0021,0.0008
+autoencoder,DDoS,FTP-Patator,-0.0041,0.0149
+autoencoder,DDoS,Heartbleed,0.0005,0.0017
+autoencoder,DDoS,Infiltration,0.0015,0.0034
+autoencoder,DDoS,PortScan,-0.0005,0.0068
+autoencoder,DDoS,SSH-Patator,-0.0116,0.0068
+autoencoder,DDoS,Web Attack - Brute Force,-0.0057,0.0545
+autoencoder,DDoS,Web Attack - Sql Injection,-0.0588,0.0324
+autoencoder,DDoS,Web Attack - XSS,-0.0088,0.0658
+autoencoder,DoS GoldenEye,Bot,0.0178,0.0417
+autoencoder,DoS GoldenEye,DDoS,-0.0018,0.008
+autoencoder,DoS GoldenEye,DoS GoldenEye,-0.1918,0.0608
+autoencoder,DoS GoldenEye,DoS Hulk,-0.0043,0.0064
+autoencoder,DoS GoldenEye,DoS Slowhttptest,-0.0003,0.0042
+autoencoder,DoS GoldenEye,DoS slowloris,0.0009,0.0021
+autoencoder,DoS GoldenEye,FTP-Patator,-0.0032,0.0247
+autoencoder,DoS GoldenEye,Heartbleed,0.0008,0.003
+autoencoder,DoS GoldenEye,Infiltration,0.0024,0.0044
+autoencoder,DoS GoldenEye,PortScan,-0.0014,0.0008
+autoencoder,DoS GoldenEye,SSH-Patator,-0.0056,0.0386
+autoencoder,DoS GoldenEye,Web Attack - Brute Force,-0.0133,0.0416
+autoencoder,DoS GoldenEye,Web Attack - Sql Injection,-0.0318,0.0299
+autoencoder,DoS GoldenEye,Web Attack - XSS,-0.0158,0.0506
+autoencoder,DoS Hulk,Bot,0.0013,0.0499
+autoencoder,DoS Hulk,DDoS,-0.0053,0.005
+autoencoder,DoS Hulk,DoS GoldenEye,0.0035,0.0082
+autoencoder,DoS Hulk,DoS Hulk,-0.122,0.006
+autoencoder,DoS Hulk,DoS Slowhttptest,-0.0022,0.0056
+autoencoder,DoS Hulk,DoS slowloris,-0.0009,0.0027
+autoencoder,DoS Hulk,FTP-Patator,-0.0166,0.0247
+autoencoder,DoS Hulk,Heartbleed,-0.0021,0.0023
+autoencoder,DoS Hulk,Infiltration,0.0019,0.0042
+autoencoder,DoS Hulk,PortScan,-0.0017,0.0033
+autoencoder,DoS Hulk,SSH-Patator,-0.0061,0.0491
+autoencoder,DoS Hulk,Web Attack - Brute Force,-0.0185,0.0575
+autoencoder,DoS Hulk,Web Attack - Sql Injection,-0.0118,0.0429
+autoencoder,DoS Hulk,Web Attack - XSS,-0.0152,0.0726
+autoencoder,FTP-Patator,Bot,-0.0036,0.0329
+autoencoder,FTP-Patator,DDoS,0.0028,0.002
+autoencoder,FTP-Patator,DoS GoldenEye,-0.0005,0.0131
+autoencoder,FTP-Patator,DoS Hulk,-0.0031,0.0013
+autoencoder,FTP-Patator,DoS Slowhttptest,-0.0019,0.0029
+autoencoder,FTP-Patator,DoS slowloris,-0.0019,0.003
+autoencoder,FTP-Patator,FTP-Patator,-0.3236,0.037
+autoencoder,FTP-Patator,Heartbleed,0.0002,0.0029
+autoencoder,FTP-Patator,Infiltration,0.0011,0.0023
+autoencoder,FTP-Patator,PortScan,0.0033,0.0099
+autoencoder,FTP-Patator,SSH-Patator,-0.0551,0.0118
+autoencoder,FTP-Patator,Web Attack - Brute Force,-0.0244,0.024
+autoencoder,FTP-Patator,Web Attack - Sql Injection,-0.0237,0.0115
+autoencoder,FTP-Patator,Web Attack - XSS,-0.0245,0.0312
+autoencoder,SSH-Patator,Bot,0.0126,0.0521
+autoencoder,SSH-Patator,DDoS,-0.0013,0.007
+autoencoder,SSH-Patator,DoS GoldenEye,0.0,0.006
+autoencoder,SSH-Patator,DoS Hulk,-0.0047,0.007
+autoencoder,SSH-Patator,DoS Slowhttptest,0.001,0.0014
+autoencoder,SSH-Patator,DoS slowloris,-0.0016,0.0016
+autoencoder,SSH-Patator,FTP-Patator,-0.0117,0.0386
+autoencoder,SSH-Patator,Heartbleed,0.0007,0.002
+autoencoder,SSH-Patator,Infiltration,0.0,0.0017
+autoencoder,SSH-Patator,PortScan,0.0005,0.0043
+autoencoder,SSH-Patator,SSH-Patator,-0.234,0.0786
+autoencoder,SSH-Patator,Web Attack - Brute Force,0.0184,0.0125
+autoencoder,SSH-Patator,Web Attack - Sql Injection,0.0157,0.0503
+autoencoder,SSH-Patator,Web Attack - XSS,0.0161,0.0193
+isolation_forest,DDoS,Bot,-0.0123,0.0145
+isolation_forest,DDoS,DDoS,-0.0004,0.0098
+isolation_forest,DDoS,DoS GoldenEye,0.0005,0.0157
+isolation_forest,DDoS,DoS Hulk,0.0013,0.0072
+isolation_forest,DDoS,DoS Slowhttptest,-0.0005,0.0025
+isolation_forest,DDoS,DoS slowloris,0.0034,0.0027
+isolation_forest,DDoS,FTP-Patator,0.0089,0.0129
+isolation_forest,DDoS,Heartbleed,-0.0023,0.0045
+isolation_forest,DDoS,Infiltration,0.001,0.0003
+isolation_forest,DDoS,PortScan,-0.0005,0.0125
+isolation_forest,DDoS,SSH-Patator,0.0002,0.0159
+isolation_forest,DDoS,Web Attack - Brute Force,0.0021,0.0009
+isolation_forest,DDoS,Web Attack - Sql Injection,0.0131,0.0146
+isolation_forest,DDoS,Web Attack - XSS,0.0012,0.0018
+isolation_forest,DoS GoldenEye,Bot,0.003,0.02
+isolation_forest,DoS GoldenEye,DDoS,0.002,0.0103
+isolation_forest,DoS GoldenEye,DoS GoldenEye,-0.0148,0.0202
+isolation_forest,DoS GoldenEye,DoS Hulk,-0.001,0.0115
+isolation_forest,DoS GoldenEye,DoS Slowhttptest,-0.0014,0.004
+isolation_forest,DoS GoldenEye,DoS slowloris,-0.0023,0.0063
+isolation_forest,DoS GoldenEye,FTP-Patator,0.0051,0.0129
+isolation_forest,DoS GoldenEye,Heartbleed,0.0006,0.0026
+isolation_forest,DoS GoldenEye,Infiltration,-0.0001,0.0017
+isolation_forest,DoS GoldenEye,PortScan,0.0007,0.0057
+isolation_forest,DoS GoldenEye,SSH-Patator,0.0238,0.0138
+isolation_forest,DoS GoldenEye,Web Attack - Brute Force,-0.0058,0.0072
+isolation_forest,DoS GoldenEye,Web Attack - Sql Injection,0.0022,0.0173
+isolation_forest,DoS GoldenEye,Web Attack - XSS,-0.006,0.007
+isolation_forest,DoS Hulk,Bot,0.0071,0.0057
+isolation_forest,DoS Hulk,DDoS,-0.0037,0.007
+isolation_forest,DoS Hulk,DoS GoldenEye,-0.0132,0.0135
+isolation_forest,DoS Hulk,DoS Hulk,-0.0105,0.0116
+isolation_forest,DoS Hulk,DoS Slowhttptest,-0.0053,0.0037
+isolation_forest,DoS Hulk,DoS slowloris,-0.0021,0.0062
+isolation_forest,DoS Hulk,FTP-Patator,-0.0038,0.0102
+isolation_forest,DoS Hulk,Heartbleed,0.0013,0.002
+isolation_forest,DoS Hulk,Infiltration,0.0002,0.0019
+isolation_forest,DoS Hulk,PortScan,-0.0064,0.0035
+isolation_forest,DoS Hulk,SSH-Patator,0.0092,0.014
+isolation_forest,DoS Hulk,Web Attack - Brute Force,0.0009,0.0032
+isolation_forest,DoS Hulk,Web Attack - Sql Injection,0.0019,0.0117
+isolation_forest,DoS Hulk,Web Attack - XSS,0.0006,0.0043
+isolation_forest,FTP-Patator,Bot,-0.0238,0.0091
+isolation_forest,FTP-Patator,DDoS,-0.0009,0.0059
+isolation_forest,FTP-Patator,DoS GoldenEye,-0.0036,0.0105
+isolation_forest,FTP-Patator,DoS Hulk,0.0023,0.0105
+isolation_forest,FTP-Patator,DoS Slowhttptest,-0.0023,0.0007
+isolation_forest,FTP-Patator,DoS slowloris,-0.0014,0.0035
+isolation_forest,FTP-Patator,FTP-Patator,-0.0269,0.0169
+isolation_forest,FTP-Patator,Heartbleed,0.0021,0.0029
+isolation_forest,FTP-Patator,Infiltration,-0.0018,0.003
+isolation_forest,FTP-Patator,PortScan,-0.0042,0.0039
+isolation_forest,FTP-Patator,SSH-Patator,-0.0132,0.0187
+isolation_forest,FTP-Patator,Web Attack - Brute Force,0.0029,0.0053
+isolation_forest,FTP-Patator,Web Attack - Sql Injection,0.0055,0.0065
+isolation_forest,FTP-Patator,Web Attack - XSS,0.0031,0.0058
+isolation_forest,SSH-Patator,Bot,-0.0014,0.0122
+isolation_forest,SSH-Patator,DDoS,-0.0055,0.0066
+isolation_forest,SSH-Patator,DoS GoldenEye,-0.0126,0.0172
+isolation_forest,SSH-Patator,DoS Hulk,-0.0082,0.007
+isolation_forest,SSH-Patator,DoS Slowhttptest,-0.0006,0.0016
+isolation_forest,SSH-Patator,DoS slowloris,0.0008,0.0038
+isolation_forest,SSH-Patator,FTP-Patator,-0.0085,0.0098
+isolation_forest,SSH-Patator,Heartbleed,-0.0005,0.0028
+isolation_forest,SSH-Patator,Infiltration,-0.0,0.0015
+isolation_forest,SSH-Patator,PortScan,0.0007,0.0085
+isolation_forest,SSH-Patator,SSH-Patator,-0.0864,0.0215
+isolation_forest,SSH-Patator,Web Attack - Brute Force,0.0,0.0031
+isolation_forest,SSH-Patator,Web Attack - Sql Injection,-0.0003,0.0126
+isolation_forest,SSH-Patator,Web Attack - XSS,0.002,0.0027
+lof,DDoS,Bot,-0.0024,0.0011
+lof,DDoS,DDoS,-0.4562,0.0592
+lof,DDoS,DoS GoldenEye,0.003,0.0006
+lof,DDoS,DoS Hulk,-0.0178,0.0047
+lof,DDoS,DoS Slowhttptest,0.163,0.065
+lof,DDoS,DoS slowloris,-0.0005,0.0007
+lof,DDoS,FTP-Patator,0.002,0.0045
+lof,DDoS,Heartbleed,0.0019,0.0019
+lof,DDoS,Infiltration,-0.0054,0.0028
+lof,DDoS,PortScan,-0.004,0.0009
+lof,DDoS,SSH-Patator,-0.0055,0.0018
+lof,DDoS,Web Attack - Brute Force,-0.0006,0.0002
+lof,DDoS,Web Attack - Sql Injection,-0.0021,0.0004
+lof,DDoS,Web Attack - XSS,-0.0005,0.0002
+lof,DoS GoldenEye,Bot,-0.0011,0.0009
+lof,DoS GoldenEye,DDoS,0.0087,0.0106
+lof,DoS GoldenEye,DoS GoldenEye,-0.4153,0.0233
+lof,DoS GoldenEye,DoS Hulk,-0.0009,0.0006
+lof,DoS GoldenEye,DoS Slowhttptest,0.1391,0.1442
+lof,DoS GoldenEye,DoS slowloris,0.0002,0.0005
+lof,DoS GoldenEye,FTP-Patator,-0.001,0.0015
+lof,DoS GoldenEye,Heartbleed,0.0024,0.0023
+lof,DoS GoldenEye,Infiltration,-0.0032,0.0028
+lof,DoS GoldenEye,PortScan,-0.0003,0.0008
+lof,DoS GoldenEye,SSH-Patator,-0.0023,0.0024
+lof,DoS GoldenEye,Web Attack - Brute Force,-0.0001,0.0001
+lof,DoS GoldenEye,Web Attack - Sql Injection,-0.0319,0.0046
+lof,DoS GoldenEye,Web Attack - XSS,-0.0017,0.0004
+lof,DoS Hulk,Bot,-0.001,0.0007
+lof,DoS Hulk,DDoS,0.0091,0.0115
+lof,DoS Hulk,DoS GoldenEye,0.0,0.0003
+lof,DoS Hulk,DoS Hulk,-0.3716,0.032
+lof,DoS Hulk,DoS Slowhttptest,0.0221,0.0401
+lof,DoS Hulk,DoS slowloris,-0.0001,0.0006
+lof,DoS Hulk,FTP-Patator,0.0019,0.0031
+lof,DoS Hulk,Heartbleed,0.0025,0.0024
+lof,DoS Hulk,Infiltration,-0.0043,0.003
+lof,DoS Hulk,PortScan,-0.0172,0.0092
+lof,DoS Hulk,SSH-Patator,-0.0035,0.0019
+lof,DoS Hulk,Web Attack - Brute Force,-0.0002,0.0001
+lof,DoS Hulk,Web Attack - Sql Injection,-0.0019,0.0014
+lof,DoS Hulk,Web Attack - XSS,-0.0001,0.0002
+lof,FTP-Patator,Bot,-0.001,0.0004
+lof,FTP-Patator,DDoS,0.0052,0.0097
+lof,FTP-Patator,DoS GoldenEye,-0.0005,0.0003
+lof,FTP-Patator,DoS Hulk,0.0,0.0006
+lof,FTP-Patator,DoS Slowhttptest,0.0215,0.0402
+lof,FTP-Patator,DoS slowloris,0.0003,0.0009
+lof,FTP-Patator,FTP-Patator,-0.4299,0.0985
+lof,FTP-Patator,Heartbleed,0.0023,0.0024
+lof,FTP-Patator,Infiltration,-0.0023,0.0018
+lof,FTP-Patator,PortScan,-0.0006,0.0007
+lof,FTP-Patator,SSH-Patator,-0.001,0.0021
+lof,FTP-Patator,Web Attack - Brute Force,-0.0011,0.0006
+lof,FTP-Patator,Web Attack - Sql Injection,-0.0065,0.0052
+lof,FTP-Patator,Web Attack - XSS,-0.0006,0.0001
+lof,SSH-Patator,Bot,-0.0004,0.0022
+lof,SSH-Patator,DDoS,0.0046,0.0094
+lof,SSH-Patator,DoS GoldenEye,-0.0005,0.0004
+lof,SSH-Patator,DoS Hulk,0.0001,0.0007
+lof,SSH-Patator,DoS Slowhttptest,0.0126,0.0502
+lof,SSH-Patator,DoS slowloris,-0.0002,0.0006
+lof,SSH-Patator,FTP-Patator,-0.0007,0.0005
+lof,SSH-Patator,Heartbleed,0.0024,0.0024
+lof,SSH-Patator,Infiltration,-0.0012,0.002
+lof,SSH-Patator,PortScan,-0.0004,0.0009
+lof,SSH-Patator,SSH-Patator,-0.114,0.0887
+lof,SSH-Patator,Web Attack - Brute Force,-0.0026,0.0014
+lof,SSH-Patator,Web Attack - Sql Injection,-0.0167,0.0033
+lof,SSH-Patator,Web Attack - XSS,-0.0009,0.0002

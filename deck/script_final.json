@@ -1,0 +1,189 @@
+{
+  "title": "Unsupervised Network Intrusion Detection: What Contaminated Training Data Does",
+  "subtitle": "Final presentation, 15 minutes",
+  "minutes": 15,
+  "slides": [
+    {
+      "n": 1,
+      "time": "0:00–0:36",
+      "heading": "Title",
+      "text": "Good afternoon. We are Aditya Mehta and Joshua Zacharia. Our project asks a simple question: what happens to an intrusion detector when the data it learns from secretly contains attacks? The short answer is that it breaks, and much sooner than you would expect. In the next fifteen minutes we will explain the problem, how we tested it, what we found for each research question, and what we delivered, including the extra-credit work from the review."
+    },
+    {
+      "n": 2,
+      "time": "0:36–1:31",
+      "heading": "The problem and the questions",
+      "text": "First, the problem. An unsupervised detector learns without labels. You show it lots of network traffic, it learns what normal looks like, and later it raises an alarm for anything different. But it assumes the training traffic is clean, and in a real network it never is: some attacks are already in there, unnoticed. So we asked three questions. RQ1: how does detection change as more hidden attacks are mixed into training? RQ2: do detectors cope differently, and does that change which one to use? RQ3: how do alarm thresholds behave when they are also set without labels? The review added more detectors, a finer range of contamination levels, and a check for overfitting."
+    },
+    {
+      "n": 3,
+      "time": "1:31–2:23",
+      "heading": "Four datasets, audited and cleaned",
+      "text": "We used four public datasets that researchers commonly use for this problem: CIC-IDS2017, a corrected version of it, UNSW-NB15 from a different lab, and CSE-CIC-IDS2018. Each record is a flow: a summary of one network connection, such as how long it lasted and how many bytes were sent. None can be used as they come. We removed blank rows and duplicates, and flows that look identical but carry different labels. We fixed a clock error that put the 2017 afternoon attacks in the morning. And we removed identifiers like IP addresses, so a model cannot cheat by memorising the attacker's address. Every step is recorded in our cleaning workbook."
+    },
+    {
+      "n": 4,
+      "time": "2:23–3:26",
+      "heading": "Method: one controlled experiment",
+      "text": "Here is the experiment. One: we cut each day into five-minute blocks, and each block goes entirely to training or entirely to testing, so one burst of attack traffic never lands on both sides. Two: from the training side we take 200,000 flows and replace a chosen share with attacks, from zero up to ten percent, at eight levels. Three: the sets are nested, so only the number of hidden attacks changes. Four: we train seven detectors on each set, repeat everything with five different random draws, and score them all on the same test set. Our main score is PR-AUC, a number from 0 to 1 for how well a detector ranks attacks above normal traffic. Higher is better, and random guessing scores the share of attacks in the test set."
+    },
+    {
+      "n": 5,
+      "time": "3:26–4:30",
+      "heading": "RQ1: the damage starts far below 1%",
+      "text": "Our first result, from the finer grid. Each line is one detector. On the left it trained on clean data; moving right, more attacks are hidden in its training data. The steps are not evenly spaced: five of the eight are at one percent or less. Every detector gets worse, but at very different speeds. LOF, in green, judges a flow by how crowded its neighbourhood is. It loses a quarter of its score at a quarter of a percent, about five hundred attacks in two hundred thousand flows. The autoencoder, in orange, a neural network that flags whatever it cannot rebuild well, drops from the very first step. At two percent, Isolation Forest still keeps 98 percent of its clean score, HBOS 91 and ECOD 83, while LOF keeps only 35."
+    },
+    {
+      "n": 6,
+      "time": "4:30–5:32",
+      "heading": "RQ1 on all four datasets",
+      "text": "This table covers all four datasets and all seven detectors. Each cell is the share of a detector's clean score that is lost: one percent hidden attacks on the left, ten percent on the right. Darker means more lost. The top four model the overall shape of the data: LOF, the autoencoder, One-Class SVM, which draws a boundary around normal traffic, and k-means, which measures distance to the nearest cluster. They lose up to seventy percent at one percent, and about half to three quarters at ten. HBOS and Isolation Forest lose under ten percent at one percent, on every dataset. Two detectors are greyed out for 2018, because they fail there even on clean data. The answer to RQ1: every detector gets worse, and the popular ones almost immediately."
+    },
+    {
+      "n": 7,
+      "time": "5:32–6:29",
+      "heading": "RQ2: the best clean detector is never the best contaminated one",
+      "text": "RQ2 asks whether the choice of detector matters. The middle column is the best detector after clean training; the right column, the best with ten percent hidden attacks. On three of four datasets the winner changes: the autoencoder or LOF wins on clean data, and a per-feature detector, ECOD or HBOS, wins once attacks are hidden. Per-feature means it looks at each measurement separately, like connection length on its own, then byte count on its own. The lesson: if you pick a detector using clean data, as most papers do, you pick the one that fails first in a real network. 2018 is the exception: one attack, DoS Hulk, dominates it, and every detector learns it as normal."
+    },
+    {
+      "n": 8,
+      "time": "6:29–7:48",
+      "heading": "Why: whatever leaks into training becomes normal",
+      "text": "Why does this happen? This chart follows four attack types under LOF. The score is ROC-AUC: 1 means always caught, 0.5 means a coin flip. DoS Hulk and DDoS are common, so even one percent contamination hides dozens of copies in training, and they drop to a coin flip or worse. FTP-Patator is rare, so it falls slowly, and only collapses at ten percent, once enough copies are present. XSS is very rare and is never affected. So whether an attack is missed depends on how many copies of it were hidden in training. We tested this directly in over a thousand extra runs on all four datasets. On the three CIC datasets, hiding one attack type at a time made only that type hard to detect, while more than nine in ten of the other types stayed within two hundredths. UNSW-NB15 is the honest exception: there the effect is weaker and spills over onto other attack types, and we have not established why."
+    },
+    {
+      "n": 9,
+      "time": "7:48–8:46",
+      "heading": "Overfitting: test accuracy",
+      "text": "Now the overfitting test from the review. Overfitting means a model fits its training data so closely that it learns details that do not carry over to new data. Every detector has a setting that controls how closely it fits: how long the autoencoder trains, how many neighbours LOF uses, and so on. We pushed each one from loose to very tight, on 4 datasets with 5 repeats. On clean data it helps a lot: One-Class SVM plus 0.31; k-means plus 0.21; Isolation Forest plus 0.18; HBOS plus 0.10. But with ten percent hidden attacks, the dark bars, the same settings gain nothing, and are mostly slightly worse. A tightly fitted model wins on clean data and buys nothing on realistic data."
+    },
+    {
+      "n": 10,
+      "time": "8:46–9:42",
+      "heading": "Overfitting: memorisation",
+      "text": "Test scores alone cannot prove overfitting, so we also measured it directly. We take the exact attack flows a detector was trained on, and unseen attacks of the same type from the same time period, and compare their scores. If a detector memorises, the attacks it saw look more normal than the unseen ones. That gap is what the chart shows. Only LOF and One-Class SVM memorise, mostly at their tightest settings. The other five show no gap at all. That is the key finding: the autoencoder and Isolation Forest do not fail by memorising the hidden attacks. They learn the whole attack type as normal, so they miss new attacks of that type just as much."
+    },
+    {
+      "n": 11,
+      "time": "9:42–10:43",
+      "heading": "RQ3: percentile thresholds hold, MAD does not",
+      "text": "RQ3 is about alarm thresholds, now for all seven detectors. Without labels, the alarm cut-off has to come from the scores themselves. We compared two common rules. The 99th percentile alarms on the top one percent of scores, and it does what it promises: false alarms stay between 0.2 and 1.5 percent for every detector, contamination level and dataset. What contamination destroys is the hit rate: the autoencoder catches 58 percent of attacks after clean training, but only 6 percent with one percent hidden attacks. The other rule, median plus three MADs, an outlier rule based on the typical spread of scores, is unpredictable: from zero alarms, because it never fires, up to thirty-one percent of normal traffic flagged. The threshold matters as much as the detector."
+    },
+    {
+      "n": 12,
+      "time": "10:43–11:32",
+      "heading": "What the benchmarks hide",
+      "text": "Two warnings about the datasets themselves. In UNSW-NB15, one field, the time-to-live, separates attacks almost perfectly on its own: a three-rule decision tree on it is 98.6 percent accurate. Keeping it makes clean results look much better, but the advantage shrinks or even reverses once attacks are hidden in training. In our 2018 sample, 91.5 percent of the test attacks are one type, DoS Hulk, and two detectors rank it as more normal than normal traffic even after clean training. One overall score on such a dataset mostly measures one attack, which is why we also report results per attack type."
+    },
+    {
+      "n": 13,
+      "time": "11:32–12:10",
+      "heading": "Did we answer the questions?",
+      "text": "So, did we answer the questions? Yes, all three, on all four datasets, and everything the review asked for is done. On overfitting: a tighter fit only raises clean scores, and only LOF and One-Class SVM memorise individual attacks. Two things we did not plan for: on three of the four datasets we showed that hidden attacks cause the failures, not just coincide with them, and two of the benchmark datasets hide traps, which we covered on the previous slide."
+    },
+    {
+      "n": 14,
+      "time": "12:10–12:56",
+      "heading": "Conclusions",
+      "text": "To conclude, four practical lessons. One: if you cannot guarantee clean training data, and in practice you never can, use a per-feature detector like ECOD or HBOS. Two: do not trust rankings made on clean benchmarks, because the best detector on clean data is the one that breaks first. Three: do not expect a more powerful or more tightly fitted model to help; the extra accuracy it gains on clean data disappears once attacks are hidden in training. Four: set alarms with a percentile rule, because its false-alarm rate stays predictable when the data is contaminated."
+    },
+    {
+      "n": 15,
+      "time": "12:56–13:43",
+      "heading": "Limitations and future work",
+      "text": "Our limitations. All four datasets come from lab testbeds, not from a live company network. In the main experiment each detector used one setting chosen in advance, because without labels there is nothing to tune with; the overfitting test shows how much those settings matter. Our 2018 data is a sample dominated by one attack,. For future work: run the full 2018 dataset of about sixty-three million flows; test attacks that never appear in the test set; try cleaning the training data first, by removing the most suspicious flows and retraining; and combine per-feature and shape-based detectors."
+    },
+    {
+      "n": 16,
+      "time": "13:43–14:35",
+      "heading": "What we delivered, and what was extra credit",
+      "text": "Finally, what we delivered. On the left, the core project from our proposal: all three research questions answered on four datasets, a pipeline that keeps training and test data strictly apart, a direct test of why detectors fail on all four datasets, and all the code, results and cleaned data, so anyone can reproduce it. On the right, the extra credit from the review, tagged in orange on its slides: four more detectors, taking us from three to seven; a finer range of contamination levels, down to a tenth of a percent; and an overfitting test for every detector. Thank you. We are happy to take your questions."
+    }
+  ],
+  "qa": [
+    [
+      "Why not use a supervised model?",
+      "Because the setting we study has no labels. If you could label the attacks in your training traffic you would remove them. Unsupervised detectors exist for exactly the case where you cannot."
+    ],
+    [
+      "Why PR-AUC and not accuracy?",
+      "Attacks are a minority of test flows, so a detector that flags nothing gets high accuracy. PR-AUC rewards ranking attacks above benign flows, and its chance level is the attack rate."
+    ],
+    [
+      "Is 0.25% contamination realistic?",
+      "It is conservative. A single port scan or brute-force run in a day of traffic easily exceeds it, and the attacks you most need to catch are the ones already present and unnoticed."
+    ],
+    [
+      "Why did you not tune hyperparameters?",
+      "Tuning needs labels, which an unsupervised user does not have. We fixed every setting in advance and instead tested how two key ones (LOF's k, Isolation Forest's sample size) change the result."
+    ],
+    [
+      "Why are ECOD and One-Class SVM below chance on 2018?",
+      "DoS Hulk flows sit in the dense middle of every benign feature, so a tail- or boundary-based score ranks them as more normal than benign traffic. That holds even with clean training, so it is about the attack mix, not contamination."
+    ],
+    [
+      "How do you know there is no leakage between train and test?",
+      "Whole five-minute blocks go to one side only, duplicates are removed before splitting, and identifiers like IPs and ports are dropped."
+    ],
+    [
+      "How did you test overfitting, not just accuracy?",
+      "Each detector's capacity knob was swept from underfit to overfit. Two direct measures compare flows the model was trained on with unseen flows from the same time blocks: a benign gap, and a memorisation gap for the hidden attacks. Same-period flows mean time drift cannot fake a gap."
+    ],
+    [
+      "Why do LOF and One-Class SVM memorise but the others do not?",
+      "Both score a flow by its distance to individual training points. With few neighbours or a narrow kernel, a training flow sits right on top of itself. The autoencoder, trees, clusters and histograms summarise the data, so they learn the attack type, not individual flows."
+    ],
+    [
+      "Does the overfitting test use the same data as the main results?",
+      "Yes. At the main-grid settings it reproduces all 420 matching main-grid scores to seven decimal places, so it sits on the same training sets and code."
+    ],
+    [
+      "Why does ECOD have no setting in the overfitting test?",
+      "ECOD has no capacity parameter: it uses the empirical distribution of each feature directly. It is included as a fixed reference."
+    ],
+    [
+      "Why are per-feature detectors more robust?",
+      "They score each feature on its own. A dense cluster of hidden attacks shifts each one-dimensional distribution only slightly, whereas joint-shape models learn the cluster itself as a normal region."
+    ]
+  ],
+  "overfit_text": {
+    "title8": "Fitting harder raises clean scores; contamination takes it back",
+    "cards8": [
+      [
+        "Clean training data",
+        "4 detectors gain 0.10 PR-AUC or more; One-Class SVM gains the most."
+      ],
+      [
+        "10% hidden attacks",
+        "The same settings gain nothing: every one of them is flat or worse."
+      ],
+      [
+        "What it means",
+        "An overfit model wins a clean benchmark and buys nothing on contaminated data."
+      ]
+    ],
+    "finding8": "Capacity is not the problem or the cure: every setting lands on the same contaminated floor.",
+    "title9": "Only LOF and One-Class SVM memorise the attacks they saw",
+    "cards9": [
+      [
+        "LOF memorises",
+        "Orange bar: the attacks it trained on score more normal than unseen ones."
+      ],
+      [
+        "One-Class SVM memorises",
+        "Orange bar: the attacks it trained on score more normal than unseen ones."
+      ],
+      [
+        "The other five do not",
+        "Within ±0.01 at every setting."
+      ]
+    ],
+    "finding9": "For most detectors the damage is generalisation, not overfitting: the injected attack type itself becomes normal.",
+    "rq_row": [
+      "Overfitting",
+      "Answered",
+      "0F8B8D",
+      "Overfitting raises clean scores only. Just LOF and One-Class SVM memorise flows; the rest generalise the attack type as normal."
+    ]
+  }
+}

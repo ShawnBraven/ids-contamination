@@ -1,0 +1,12 @@
+numpy==2.5.4
+pandas==3.1.1
+pyarrow==26.0.1
+scikit-learn==1.9.1
+torch==2.15.0
+scipy==1.18.1
+matplotlib==3.11.2
+pyyaml==6.0.3
+tabulate==0.10.0
+pytest==9.2.0
+pyod==3.6.8
+openpyxl==3.1.5

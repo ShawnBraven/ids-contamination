@@ -1,0 +1,13 @@
+model,contamination,False,True
+Autoencoder,0.0,0.5052,0.707
+Autoencoder,0.01,0.3568,0.391
+Autoencoder,0.05,0.217,0.2458
+Autoencoder,0.1,0.1602,0.1872
+Isolation Forest,0.0,0.4219,0.551
+Isolation Forest,0.01,0.4049,0.543
+Isolation Forest,0.05,0.3473,0.4539
+Isolation Forest,0.1,0.269,0.3724
+LOF,0.0,0.2087,0.287
+LOF,0.01,0.1324,0.0887
+LOF,0.05,0.0626,0.0588
+LOF,0.1,0.0507,0.05
