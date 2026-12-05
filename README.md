@@ -1,6 +1,6 @@
 # What Contaminated Training Data Does to Unsupervised Intrusion Detection
 
-**CS 572 project** · Joshua Lerin Zacharia & Aditya Mehta · Northern Arizona University (SICCS)
+Joshua Lerin Zacharia & Aditya Mehta · Northern Arizona University (SICCS)
 
 ## The idea in one paragraph
 
