@@ -58,7 +58,7 @@ out["thresholds"] = {m: [round(s.loc[m, "pct99_fpr"], 4), round(s.loc[m, "mad3_f
 
 # Slide 8 and slide 16: the mechanism tests on all four datasets.
 import importlib.util
-spec = importlib.util.spec_from_file_location("pf", os.path.join("scripts", "paper_figures.py"))
+spec = importlib.util.spec_from_file_location("pf", os.path.join("scripts", "results_figures.py"))
 pf = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(pf)
 st, lk = pf.single_type(), pf.lof_k()

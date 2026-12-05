@@ -1,9 +1,9 @@
-"""Black-and-white figures and LaTeX tables for the paper, from the run files.
+"""Black-and-white figures and LaTeX tables for the results, from the run files.
 
 Every figure distinguishes detectors by marker and line style (never colour),
 so it reads correctly printed in greyscale. Every number in the tables is
-computed here from results/, so the paper cannot drift from the runs.
-Run: python scripts/paper_figures.py   (writes paper/figures/*.pdf, paper/tables/*.tex)
+computed here from results/, so the figures cannot drift from the runs.
+Run: python scripts/results_figures.py   (writes results/publication/figures/*.pdf, results/publication/tables/*.tex)
 """
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
-R, OUT = "results", "paper"
+R, OUT = "results", "results/publication"
 FIG, TAB = os.path.join(OUT, "figures"), os.path.join(OUT, "tables")
 os.makedirs(FIG, exist_ok=True)
 os.makedirs(TAB, exist_ok=True)

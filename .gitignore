@@ -22,13 +22,11 @@ results/backup_overfit_v1/
 deck/*_backup.*
 scripts/*_backup.py
 
-# LaTeX build artefacts (the compiled paper/main.pdf IS committed)
-paper/*.aux
-paper/*.log
-paper/*.bbl
-paper/*.blg
-paper/*.out
-paper/build.log
+# Keep manuscript files out of the repository.
+paper/
+
+# Generated publication-format result figures and tables
+results/publication/
 
 # Office lock files (contain the local username while a file is open)
 .~lock.*

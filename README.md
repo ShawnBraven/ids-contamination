@@ -21,7 +21,6 @@ the amount of contamination is the only thing we change.
 
 | What | Where |
 |---|---|
-| **Paper** (IEEE format, PDF + LaTeX source) | [`paper/main.pdf`](paper/main.pdf) |
 | **Final presentation** (15 minutes) | [`deck/Final_Presentation_Mehta_Zacharia.pptx`](deck/Final_Presentation_Mehta_Zacharia.pptx) |
 | **Presentation script** | [`deck/Presentation_Script_Final_Mehta_Zacharia.docx`](deck/Presentation_Script_Final_Mehta_Zacharia.docx) |
 | **All results**, explained | [`results/RESULTS.md`](results/RESULTS.md) |
@@ -110,7 +109,7 @@ bash scripts/run_ablations_all.sh            # "why does it fail" tests
 # 4. Turn the results into tables and figures
 .venv/bin/python scripts/analyze.py
 .venv/bin/python scripts/analyze_overfit.py
-.venv/bin/python scripts/paper_figures.py
+.venv/bin/python scripts/results_figures.py
 ```
 
 A few things worth knowing:
@@ -120,8 +119,6 @@ A few things worth knowing:
   already done.
 - **It takes a while.** On our laptop (16-core CPU, RTX 3070) the full set took
   roughly 12–13 hours, mostly spent scoring large test sets.
-- **To rebuild the paper:** `cd paper && pdflatex main && bibtex main && pdflatex main && pdflatex main`
-  (you need the IEEE LaTeX class; on Ubuntu it's in `texlive-publishers`).
 - **To rebuild the slides and script:** run `scripts/deck_data.py` and
   `deck/fill_overfit_text.py`, then `npm install` and
   `node build_deck_final.js && node build_script_final.js` inside `deck/`.
@@ -135,7 +132,6 @@ src/idsbench/          the library: loading, splitting, contamination, detectors
 scripts/               the steps you run (prepare → run → analyse → figures)
 tests/                 checks that the pipeline behaves (no leakage, nesting, score direction)
 results/               raw run records, tables, figures and RESULTS.md
-paper/                 the paper: LaTeX source, figures, tables and the PDF
 deck/                  the slides and script, and the code that builds them
 ```
 
@@ -143,10 +139,9 @@ deck/                  the slides and script, and the code that builds them
 
 All four datasets come from lab testbeds rather than a live network, each
 detector uses one fixed setting in the main experiment, and our CSE-CIC-IDS2018
-data is a sample dominated by a single attack (DoS Hulk). The paper discusses
-these in detail.
+data is a sample dominated by a single attack (DoS Hulk). The detailed results discuss these limitations.
 
 ## License and citation
 
 The code is under the MIT license (see `LICENSE`). The datasets belong to their
-authors; please cite their papers (listed in our paper) if you use them.
+authors; please cite the original dataset publications if you use them.
