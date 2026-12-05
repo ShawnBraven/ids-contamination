@@ -13,29 +13,9 @@ hidden attack traffic can a detector tolerate before it stops working, and
 which detectors cope best?** We answer it with a controlled experiment in which
 the amount of contamination is the only thing we change.
 
-## What we found
+## Project website
 
-1. **Every detector gets worse, and the popular ones break first.** LOF loses a
-   quarter of its accuracy when just 0.25% of its training data is attacks
-   (about 500 flows out of 200,000). The autoencoder loses 31–42% at 1%.
-2. **The "best" detector on clean data is the wrong choice in practice.** On
-   three of our four datasets, the detector that wins on clean data loses once
-   attacks are hidden in training. Simple per-feature detectors (ECOD, HBOS)
-   and Isolation Forest hold up best. This reversal is statistically significant
-   (paired t-tests, Holm-corrected, p < 0.001).
-3. **Why it happens: masking.** When we hide one attack type at a time, that
-   type, and mostly only that type, becomes hard to detect. Once a detector has
-   seen enough copies of an attack, it treats it as normal. This holds on the
-   three CIC datasets; on UNSW-NB15 the effect is weaker and less specific.
-4. **It's not really overfitting.** Making a model fit its training data more
-   tightly improves its clean score but buys nothing under contamination. Only
-   LOF and One-Class SVM actually memorise individual flows; the others learn
-   the whole attack type as normal.
-5. **How you set the alarm threshold matters.** A simple "top 1% of scores"
-   rule keeps false alarms at 0.2–1.5% in every setting. A popular outlier
-   rule (median + 3·MAD) swings from 0% to 31%.
-
-The full write-up, with every number, is in [`results/RESULTS.md`](results/RESULTS.md).
+[Explore the experiment](https://shawnbraven.github.io/ids-contamination/) for an overview of the research questions and methodology. Findings and plots are presented separately on the [Results page](https://shawnbraven.github.io/ids-contamination/results.html).
 
 ## What's in this repository
 
@@ -53,7 +33,7 @@ Our earlier progress-update decks are in `deck/` too, for the record.
 
 ## The experiment at a glance
 
-- **Seven detectors** from five families, so the conclusions aren't about one
+- **Seven detectors** from six families, so the conclusions aren't about one
   type of model:
   - *Reconstruction:* an autoencoder (a small neural network that flags what it can't rebuild well).
   - *Density:* LOF (judges a point by how crowded its neighbourhood is).
